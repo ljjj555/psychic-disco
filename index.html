@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>心境绿野 · 水果人格MBTI测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e2f3da 0%, #c8e0bd 100%);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: #1c3519;
+            padding: 2rem 1.25rem;
+            line-height: 1.45;
+        }
+
+        /* 主卡片容器 */
+        .test-container {
+            max-width: 950px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.96);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(40, 65, 25, 0.3);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        /* 头部 */
+        .header {
+            text-align: center;
+            padding: 2rem 2rem 1.2rem;
+            background: #ffffff;
+            border-bottom: 3px solid #8fc97c;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #2b6e2a, #58b14c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.4rem;
+        }
+
+        .header p {
+            color: #528a46;
+            font-size: 0.9rem;
+            border-top: 1px solid #d3e9ca;
+            display: inline-block;
+            padding-top: 0.5rem;
+        }
+
+        /* 进度条区域 */
+        .progress-section {
+            background: #fafff7;
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            border-bottom: 1px solid #ddecd6;
+            font-size: 0.9rem;
+        }
+
+        .badge {
+            background: #e2f3dc;
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            font-weight: 500;
+            color: #2a6424;
+        }
+
+        .progress-bar-wrapper {
+            flex: 1;
+            max-width: 260px;
+            height: 7px;
+            background-color: #dcebd4;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background-color: #52b446;
+            border-radius: 20px;
+            transition: width 0.25s ease;
+        }
+
+        .counter {
+            font-weight: 600;
+            color: #3c7a34;
+        }
+
+        /* 题目列表区域 */
+        .questions-area {
+            padding: 1.8rem 2rem 1rem;
+        }
+
+        .question-item {
+            background: #ffffff;
+            border-radius: 1.3rem;
+            margin-bottom: 1.5rem;
+            padding: 1.2rem 1.4rem;
+            border: 1px solid #e3f0dd;
+            transition: all 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .question-item:hover {
+            border-color: #b9dfac;
+            box-shadow: 0 8px 18px -10px rgba(70, 110, 45, 0.12);
+        }
+
+        .q-text {
+            font-weight: 600;
+            font-size: 1.02rem;
+            color: #1e421a;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin-bottom: 1rem;
+        }
+
+        .q-num {
+            background: #dff3d8;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #327a2c;
+        }
+
+        .options-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            padding-left: 0.2rem;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            cursor: pointer;
+            background: #f9fff7;
+            padding: 0.45rem 1.1rem;
+            border-radius: 50px;
+            transition: background 0.1s;
+            border: 1px solid transparent;
+        }
+
+        .option-label:hover {
+            background: #edf8e7;
+            border-color: #b0daa1;
+        }
+
+        input[type="radio"] {
+            accent-color: #45963e;
+            width: 1.05rem;
+            height: 1.05rem;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .option-text {
+            font-weight: 500;
+            color: #2f5829;
+        }
+
+        /* 按钮组 */
+        .button-group {
+            padding: 0.5rem 2rem 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            font-weight: 600;
+            padding: 0.75rem 1.8rem;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+            background: white;
+            font-family: inherit;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .btn-primary {
+            background: #3f9e3b;
+            color: white;
+            box-shadow: 0 4px 10px rgba(55, 125, 35, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: #2d8229;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #edf5e9;
+            color: #32742c;
+            border: 1px solid #cae2bf;
+        }
+
+        .btn-secondary:hover {
+            background: #e1f0d9;
+            transform: translateY(-1px);
+        }
+
+        /* 结果卡片 */
+        .result-area {
+            padding: 0 2rem 2rem;
+        }
+
+        .result-card {
+            background: #ffffffec;
+            border-radius: 1.5rem;
+            padding: 1.7rem;
+            border-left: 8px solid #56b14a;
+            box-shadow: 0 12px 25px -12px rgba(50, 80, 25, 0.25);
+            margin-top: 0.2rem;
+        }
+
+        .result-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #20661c;
+            margin-bottom: 0.2rem;
+        }
+
+        .result-sub {
+            font-size: 0.8rem;
+            color: #6f9664;
+            border-bottom: 1px dashed #cbe2c0;
+            padding-bottom: 0.6rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .result-desc {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #2a4525;
+            margin: 0.8rem 0;
+        }
+
+        .special-badge {
+            background: #fdf5e2;
+            border-radius: 2rem;
+            padding: 0.5rem 1rem;
+            display: inline-block;
+            margin: 0.5rem 0 0.8rem;
+            color: #bc7312;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-left: 3px solid #f5b042;
+        }
+
+        .dimension-flex {
+            background: #f3f9ef;
+            border-radius: 1rem;
+            padding: 0.9rem;
+            margin-top: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: space-between;
+        }
+
+        .dim-item {
+            background: white;
+            border-radius: 60px;
+            padding: 0.25rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-align: center;
+            flex: 1;
+            min-width: 85px;
+            color: #2b6225;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+
+        .reset-link {
+            margin-top: 1.2rem;
+            background: none;
+            border: none;
+            color: #468a3e;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: underline;
+            padding: 0.3rem;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #83a577;
+            background: #f1f9ed;
+            padding: 0.9rem;
+            border-top: 1px solid #ddecd6;
+        }
+
+        .warning {
+            color: #cf6f2e;
+            font-size: 0.8rem;
+            text-align: center;
+            padding: 0.2rem 1rem 0.8rem;
+            display: none;
+        }
+        .warning.show {
+            display: block;
+        }
+
+        @media (max-width: 650px) {
+            body { padding: 1rem; }
+            .questions-area { padding: 1rem 1.2rem; }
+            .options-row { gap: 0.8rem; }
+            .option-label { padding: 0.3rem 0.9rem; }
+            .result-title { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="test-container">
+    <div class="header">
+        <h1>🍏 心境绿野 · 水果人格谱</h1>
+        <p>觉察本我 · 接纳独特 · 每种果实都饱满而特别</p>
+    </div>
+
+    <div class="progress-section">
+        <span class="badge">📋 答题进度</span>
+        <div class="progress-bar-wrapper">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="counter"><span id="answeredCount">0</span> / <span id="totalQty">13</span> 题</span>
+    </div>
+
+    <div class="questions-area" id="questionsContainer"></div>
+
+    <div class="button-group">
+        <button class="btn btn-primary" id="submitBtn">✨ 探知水果人格</button>
+        <button class="btn btn-secondary" id="resetBtn">🔄 重新测评</button>
+    </div>
+    <div id="warningMsg" class="warning">⚠️ 请先完成全部13道题目，再探索你的果实类型～</div>
+
+    <div class="result-area" id="resultArea" style="display: none;"></div>
+    <div class="footer-note">🌱 基于经典四维度倾向 | 以水果隐喻性格 | 每一面都是独特的你</div>
+</div>
+
+<script>
+    // ----- 题目定义 (12道基础 + 第13题特殊) -----
+    const QUESTIONS_DATA = [
+        // E/I  (3题)
+        { text: "参加聚会或社交活动后，你通常感觉如何？", dim: "EI", optA: { txt: "精力充沛，充满电一样", type: "E" }, optB: { txt: "有些疲惫，需要独处恢复", type: "I" } },
+        { text: "在团队讨论中，你更倾向于？", dim: "EI", optA: { txt: "主动表达想法，带动气氛", type: "E" }, optB: { txt: "先倾听，深思熟虑后发言", type: "I" } },
+        { text: "周末的自由时光，你更偏爱？", dim: "EI", optA: { txt: "约朋友一起热闹活动", type: "E" }, optB: { txt: "在家阅读或沉浸个人爱好", type: "I" } },
+        // S/N  (3题)
+        { text: "你更欣赏哪种做事风格？", dim: "SN", optA: { txt: "脚踏实地，注重现实细节", type: "S" }, optB: { txt: "富有想象力，探索未来可能", type: "N" } },
+        { text: "对于新想法，你通常？", dim: "SN", optA: { txt: "先看实用性和具体步骤", type: "S" }, optB: { txt: "关注创意和潜在突破", type: "N" } },
+        { text: "阅读时你更容易被什么吸引？", dim: "SN", optA: { txt: "具体案例、操作指南", type: "S" }, optB: { txt: "抽象概念、哲学隐喻", type: "N" } },
+        // T/F  (3题)
+        { text: "做重要决定时，你更依赖？", dim: "TF", optA: { txt: "逻辑分析与客观事实", type: "T" }, optB: { txt: "内心价值观与人情温度", type: "F" } },
+        { text: "处理矛盾时，你更倾向于？", dim: "TF", optA: { txt: "保持理性，对事不对人", type: "T" }, optB: { txt: "换位思考，维护和谐", type: "F" } },
+        { text: "别人称赞你时，你更希望被夸？", dim: "TF", optA: { txt: "头脑清晰，见解独到", type: "T" }, optB: { txt: "善解人意，温暖体贴", type: "F" } },
+        // J/P  (3题)
+        { text: "对于旅行计划，你通常？", dim: "JP", optA: { txt: "提前安排好行程和住宿", type: "J" }, optB: { txt: "喜欢随性，边走边决定", type: "P" } },
+        { text: "工作时你更习惯？", dim: "JP", optA: { txt: "列出清单，按日程执行", type: "J" }, optB: { txt: "灵活调整，享受即兴", type: "P" } },
+        { text: "面对截止日期，你倾向于？", dim: "JP", optA: { txt: "尽早完成，避免压力", type: "J" }, optB: { txt: "最后关头冲刺更有动力", type: "P" } },
+        // 第13题: 特殊问题 (不参与维度计分)
+        { text: "你是ljjj林林吗？", dim: null, optA: { txt: "是", type: "" }, optB: { txt: "不是", type: "" } }
+    ];
+
+    const TOTAL_QS = QUESTIONS_DATA.length; // =13
+
+    // 16型人格详细描述 + 水果映射
+    const PERSONALITY_MAP = {
+        "ISTJ": { role: "检查者 · 务实笃行", desc: "严谨可靠，注重事实与秩序。务实且责任心强，擅长将计划落地。", fruit: "🍏 青苹果" },
+        "ISFJ": { role: "守护者 · 温润奉献", desc: "细致体贴，默默支持他人。重视传统与稳定，富有同理心。", fruit: "🍑 蜜桃" },
+        "INFJ": { role: "提倡者 · 理想之光", desc: "深邃洞察，富有远见与利他精神。追求意义，珍视深层连接。", fruit: "🍎 红石榴" },
+        "INTJ": { role: "建筑师 · 战略智者", desc: "果断独立，擅长长远规划。对知识充满渴望，富有创造力。", fruit: "🫐 蓝莓" },
+        "ISTP": { role: "鉴赏家 · 灵活巧匠", desc: "冷静务实，擅长解决实际问题。爱好探索，适应力强。", fruit: "🍋 柠檬" },
+        "ISFP": { role: "探险家 · 温柔艺术家", desc: "敏感细腻，忠于自我审美。活在当下，享受感官之美。", fruit: "🍓 草莓" },
+        "INFP": { role: "调停者 · 诗意理想", desc: "理想主义，重视真诚与善良。富有创造力，追寻内心使命。", fruit: "🍑 水蜜桃" },
+        "INTP": { role: "逻辑学家 · 思辨哲人", desc: "好奇创新，热衷理论模型。独立理性，擅长分析复杂系统。", fruit: "⭐ 杨桃" },
+        "ESTP": { role: "企业家 · 行动派", desc: "精力充沛，务实冒险。随机应变，擅长把握当下机会。", fruit: "🥭 芒果" },
+        "ESFP": { role: "表演者 · 快乐精灵", desc: "热情洋溢，热爱生活。乐于分享，善于营造愉悦氛围。", fruit: "🍊 甜橙" },
+        "ENFP": { role: "竞选者 · 热情追梦", desc: "好奇心强，富有感染力。擅长激发潜能，追寻可能性。", fruit: "🍍 菠萝" },
+        "ENTP": { role: "辩论家 · 智趣发明", desc: "机智敏捷，热爱头脑风暴。挑战常规，充满创新精神。", fruit: "🥝 奇异果" },
+        "ESTJ": { role: "管理者 · 高效督导", desc: "果断实际，善于组织。重视秩序与效率，天生领导者。", fruit: "🥥 椰子" },
+        "ESFJ": { role: "执政官 · 热心关怀", desc: "友善合群，乐于助人。重视合作，营造和谐社群。", fruit: "🍒 樱桃" },
+        "ENFJ": { role: "主人公 · 鼓舞引领", desc: "富有感染力，洞察他人情感。激励团队，追求共同价值。", fruit: "🥑 牛油果" },
+        "ENTJ": { role: "指挥官 · 魄力统帅", desc: "果敢自信，长远战略。高效决策，擅长带领变革。", fruit: "🔥 火龙果" }
+    };
+    const DEFAULT_PERSON = { role: "独特人格 · 自在如风", desc: "每个灵魂都有独特风景，拥抱真实的自己。", fruit: "🍈 蜜瓜" };
+
+    // DOM 元素
+    const questionsDiv = document.getElementById("questionsContainer");
+    const submitBtn = document.getElementById("submitBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const resultArea = document.getElementById("resultArea");
+    const warningMsg = document.getElementById("warningMsg");
+    const answeredSpan = document.getElementById("answeredCount");
+    const totalSpan = document.getElementById("totalQty");
+    const progressFill = document.getElementById("progressFill");
+
+    totalSpan.innerText = TOTAL_QS;
+
+    // 状态: 记录每道题是否已选
+    let answeredStatus = new Array(TOTAL_QS).fill(false);
+
+    // 更新进度条与计数
+    function updateProgress() {
+        const answeredCount = answeredStatus.filter(v => v === true).length;
+        answeredSpan.innerText = answeredCount;
+        const percent = (answeredCount / TOTAL_QS) * 100;
+        progressFill.style.width = `${percent}%`;
+        return answeredCount;
+    }
+
+    // 根据索引刷新某题的已答状态
+    function refreshAnsweredStatus(idx) {
+        const groupName = `q_${idx}`;
+        const radios = document.querySelectorAll(`input[name="${groupName}"]`);
+        const anyChecked = Array.from(radios).some(radio => radio.checked);
+        answeredStatus[idx] = anyChecked;
+        updateProgress();
+    }
+
+    // 事件: radio变化
+    function onRadioChange(e) {
+        const radio = e.target;
+        const name = radio.getAttribute('name');
+        if (name && name.startsWith('q_')) {
+            const idx = parseInt(name.split('_')[1], 10);
+            if (!isNaN(idx)) {
+                refreshAnsweredStatus(idx);
+                warningMsg.classList.remove('show');
+            }
+        }
+    }
+
+    // 绑定所有radio事件 (动态渲染后调用)
+    function bindAllRadios() {
+        const allRadios = document.querySelectorAll('.question-radio');
+        allRadios.forEach(radio => {
+            radio.removeEventListener('change', onRadioChange);
+            radio.addEventListener('change', onRadioChange);
+        });
+    }
+
+    // 渲染所有问题 (干净重建)
+    function renderQuestions() {
+        let html = '';
+        QUESTIONS_DATA.forEach((q, idx) => {
+            const group = `q_${idx}`;
+            html += `
+                <div class="question-item">
+                    <div class="q-text">
+                        <span class="q-num">${idx + 1}</span>
+                        <span>${escapeHtml(q.text)}</span>
+                    </div>
+                    <div class="options-row">
+                        <label class="option-label">
+                            <input type="radio" name="${group}" value="A" class="question-radio" data-dim="${q.dim || ''}" data-opt-type="${q.optA.type}">
+                            <span class="option-text">🌱 ${escapeHtml(q.optA.txt)}</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="${group}" value="B" class="question-radio" data-dim="${q.dim || ''}" data-opt-type="${q.optB.type}">
+                            <span class="option-text">🍃 ${escapeHtml(q.optB.txt)}</span>
+                        </label>
+                    </div>
+                </div>
+            `;
+        });
+        questionsDiv.innerHTML = html;
+        // 重置回答状态
+        answeredStatus.fill(false);
+        updateProgress();
+        bindAllRadios();
+    }
+
+    // 辅助转义
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // 计算MBTI类型 (仅基于前12道有dim的题目)
+    function computeMBTIAndSpecial() {
+        // 检查是否所有题目都已选
+        const allDone = answeredStatus.every(v => v === true);
+        if (!allDone) {
+            warningMsg.classList.add('show');
+            return null;
+        }
+        warningMsg.classList.remove('show');
+
+        // 维度分数统计
+        const scores = { E:0, I:0, S:0, N:0, T:0, F:0, J:0, P:0 };
+        // 遍历前12题 (索引0~11)
+        for (let i = 0; i < TOTAL_QS; i++) {
+            const q = QUESTIONS_DATA[i];
+            if (!q.dim) continue; // 跳过第13题（无dim）
+            const group = `q_${i}`;
+            const selected = document.querySelector(`input[name="${group}"]:checked`);
+            if (!selected) continue;
+            const val = selected.value; // 'A' 或 'B'
+            let typeChar = (val === 'A') ? q.optA.type : q.optB.type;
+            if (typeChar && scores.hasOwnProperty(typeChar)) {
+                scores[typeChar] += 1;
+            }
+        }
+
+        const EI = scores.E >= scores.I ? 'E' : 'I';
+        const SN = scores.S >= scores.N ? 'S' : 'N';
+        const TF = scores.T >= scores.F ? 'T' : 'F';
+        const JP = scores.J >= scores.P ? 'J' : 'P';
+        const mbtiCode = EI + SN + TF + JP;
+
+        // 获取人格信息
+        const personality = PERSONALITY_MAP[mbtiCode] || DEFAULT_PERSON;
+        const fruitDisplay = personality.fruit;
+        const roleDisplay = personality.role.split('·')[0].trim(); // 取主角色名
+
+        // 维度细节
+        const dimDetails = {
+            EI: `${scores.E}E / ${scores.I}I`,
+            SN: `${scores.S}S / ${scores.N}N`,
+            TF: `${scores.T}T / ${scores.F}F`,
+            JP: `${scores.J}J / ${scores.P}P`
+        };
+
+        // 获取第13题 (索引12) 特殊选项
+        const specialGroup = `q_12`;
+        const specialSelected = document.querySelector(`input[name="${specialGroup}"]:checked`);
+        let isLjjj = false;
+        if (specialSelected && specialSelected.value === 'A') {
+            isLjjj = true;
+        }
+
+        return {
+            mbtiCode,
+            fruitName: fruitDisplay,
+            roleMain: roleDisplay,
+            fullRole: personality.role,
+            desc: personality.desc,
+            dimDetails,
+            isLjjj
+        };
+    }
+
+    // 显示结果卡片
+    function showResult() {
+        const data = computeMBTIAndSpecial();
+        if (!data) return;
+
+        const { mbtiCode, fruitName, roleMain, fullRole, desc, dimDetails, isLjjj } = data;
+        const headerTitle = `${fruitName} · ${roleMain}`;
+        
+        let specialHtml = '';
+        if (isLjjj) {
+            specialHtml = `<div class="special-badge">🎉 恭喜你成为 ljjj！ 🎉<br>✨ 特别的身份，独特的灵魂 ✨</div>`;
+        }
+
+        const resultHtml = `
+            <div class="result-card">
+                <div class="result-title">🍬 ${escapeHtml(headerTitle)}</div>
+                <div class="result-sub">✨ 人格密码 · ${mbtiCode}  ·  ${escapeHtml(fullRole)}</div>
+                ${specialHtml}
+                <div class="result-desc">${escapeHtml(desc)}</div>
+                <div class="dimension-flex">
+                    <div class="dim-item">⚖️ 精力 · ${dimDetails.EI}</div>
+                    <div class="dim-item">🔍 认知 · ${dimDetails.SN}</div>
+                    <div class="dim-item">🤝 判断 · ${dimDetails.TF}</div>
+                    <div class="dim-item">📌 态度 · ${dimDetails.JP}</div>
+                </div>
+                <button class="reset-link" id="inlineResetBtn">🔄 重新测评</button>
+            </div>
+        `;
+        resultArea.innerHTML = resultHtml;
+        resultArea.style.display = 'block';
+        resultArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        const inlineReset = document.getElementById('inlineResetBtn');
+        if (inlineReset) {
+            inlineReset.addEventListener('click', () => fullReset());
+        }
+    }
+
+    // 完全重置: 清空所有radio，重置状态，隐藏结果
+    function fullReset() {
+        const allRadios = document.querySelectorAll('.question-radio');
+        allRadios.forEach(radio => {
+            radio.checked = false;
+        });
+        answeredStatus.fill(false);
+        updateProgress();
+        resultArea.style.display = 'none';
+        resultArea.innerHTML = '';
+        warningMsg.classList.remove('show');
+    }
+
+    // 绑定全局按钮
+    function bindButtons() {
+        submitBtn.addEventListener('click', showResult);
+        resetBtn.addEventListener('click', fullReset);
+    }
+
+    // 初始化
+    function init() {
+        renderQuestions();
+        bindButtons();
+        // 确保初始结果隐藏，进度归零
+        fullReset();
+    }
+
+    init();
+</script>
+</body>
+</html>
